@@ -40,6 +40,7 @@
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-gold: var(--gold);
+  --color-whatsapp: var(--whatsapp);
 
   --shadow-warm: 0 20px 60px -20px color-mix(in oklab, var(--saffron-deep) 35%, transparent);
   --shadow-soft: 0 10px 30px -10px color-mix(in oklab, var(--ink) 20%, transparent);
