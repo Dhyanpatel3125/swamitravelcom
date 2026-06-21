@@ -18,9 +18,13 @@ export function SiteNav() {
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/85 border-b border-border/60">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-[image:var(--gradient-hero)] grid place-items-center text-primary-foreground">
-            <Compass className="w-5 h-5" />
-          </div>
+          <img
+            src={logo}
+            alt="Swami Tour & Travels"
+            width={1024}
+            height={1024}
+            className="h-9 w-auto rounded-md object-contain"
+          />
           <div className="leading-tight">
             <div className="font-display font-bold text-base">Swami</div>
             <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground -mt-0.5">Tour &amp; Travels</div>
@@ -65,9 +69,13 @@ export function SiteFooter() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-8">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[image:var(--gradient-hero)] grid place-items-center text-primary-foreground">
-              <Compass className="w-5 h-5" />
-            </div>
+            <img
+              src={logo}
+              alt="Swami Tour & Travels"
+              width={1024}
+              height={1024}
+              className="h-10 w-auto rounded-md object-contain"
+            />
             <div>
               <div className="font-display font-bold text-[var(--cream)]">Swami Tour &amp; Travels</div>
               <div className="text-[10px] uppercase tracking-[0.18em] opacity-70">Discover Incredible India</div>
