@@ -1,0 +1,129 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { z } from "zod";
+import { toast } from "sonner";
+import { Calendar, MapPin, Mail, Phone, Send, Clock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { PageHero } from "@/components/site/layout";
+import hero from "@/assets/dest-varanasi.jpg";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact & Book — Swami Tour & Travels" },
+      { name: "description", content: "Plan your trip with Swami Tour & Travels. Share your details and a travel expert will craft a personalised itinerary within 24 hours." },
+      { property: "og:title", content: "Contact & Book — Swami Tour & Travels" },
+      { property: "og:description", content: "Plan your trip with Swami Tour & Travels." },
+      { property: "og:image", content: hero },
+    ],
+  }),
+  component: ContactPage,
+});
+
+const formSchema = z.object({
+  name: z.string().trim().min(2, "Name too short").max(80),
+  email: z.string().trim().email("Enter a valid email").max(255),
+  phone: z.string().trim().min(7, "Enter a valid phone").max(20),
+  destination: z.string().trim().min(2, "Tell us where you'd like to go").max(80),
+  travelers: z.string().trim().max(10),
+  date: z.string().trim().max(20),
+  message: z.string().trim().max(800).optional().or(z.literal("")),
+});
+
+function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Plan With Us"
+        title="Let's plan your perfect journey."
+        sub="Share a few details — a travel expert responds within 24 hours, no obligation."
+        image={hero}
+      />
+      <section className="py-20 sm:py-28">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-5 gap-12">
+          <aside className="lg:col-span-2 space-y-8">
+            <InfoCard icon={Phone} title="Call us" lines={["+91 98765 43210", "+91 91234 56780"]} />
+            <InfoCard icon={Mail} title="Email" lines={["hello@swamitravels.com", "bookings@swamitravels.com"]} />
+            <InfoCard icon={MapPin} title="Visit office" lines={["21 Heritage Road, MI Road", "Jaipur, Rajasthan 302001"]} />
+            <InfoCard icon={Clock} title="Hours" lines={["Mon – Sun", "9:00 am – 9:00 pm IST"]} />
+          </aside>
+          <BookingForm />
+        </div>
+      </section>
+    </>
+  );
+}
+
+function InfoCard({ icon: Icon, title, lines }: { icon: typeof Phone; title: string; lines: string[] }) {
+  return (
+    <div className="flex gap-4">
+      <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary grid place-items-center shrink-0">
+        <Icon className="w-5 h-5" />
+      </div>
+      <div>
+        <div className="font-display text-lg font-bold">{title}</div>
+        <div className="text-sm text-muted-foreground mt-1 leading-relaxed">
+          {lines.map(l => <div key={l}>{l}</div>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BookingForm() {
+  const [submitting, setSubmitting] = useState(false);
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const raw = Object.fromEntries(fd.entries());
+    const parsed = formSchema.safeParse(raw);
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0]?.message ?? "Please check the form.");
+      return;
+    }
+    setSubmitting(true);
+    setTimeout(() => {
+      setSubmitting(false);
+      (e.target as HTMLFormElement).reset();
+      toast.success(`Thank you, ${parsed.data.name}! We'll reach out within 24 hours.`);
+    }, 700);
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="lg:col-span-3 bg-card border border-border rounded-2xl p-7 grid sm:grid-cols-2 gap-5 shadow-[var(--shadow-soft)]">
+      <Field label="Full Name" name="name" placeholder="Your name" />
+      <Field label="Email" name="email" type="email" placeholder="you@email.com" />
+      <Field label="Phone" name="phone" placeholder="+91 …" />
+      <Field label="Destination" name="destination" placeholder="e.g. Kerala" />
+      <Field label="Travellers" name="travelers" type="number" placeholder="2" />
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="date" className="text-xs uppercase tracking-wider text-muted-foreground">Preferred Date</Label>
+        <div className="relative">
+          <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input id="date" name="date" type="date" className="pl-9" />
+        </div>
+      </div>
+      <div className="sm:col-span-2 flex flex-col gap-2">
+        <Label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground">Your Message</Label>
+        <Textarea id="message" name="message" rows={4} placeholder="Tell us about your trip…" maxLength={800} />
+      </div>
+      <Button type="submit" disabled={submitting} size="lg"
+        className="sm:col-span-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full h-12 shadow-[var(--shadow-warm)]">
+        {submitting ? "Sending…" : (<>Send Inquiry <Send className="ml-1 w-4 h-4" /></>)}
+      </Button>
+    </form>
+  );
+}
+
+function Field({ label, name, type = "text", placeholder }: { label: string; name: string; type?: string; placeholder?: string }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={name} className="text-xs uppercase tracking-wider text-muted-foreground">{label}</Label>
+      <Input id={name} name={name} type={type} placeholder={placeholder} maxLength={255} />
+    </div>
+  );
+}
