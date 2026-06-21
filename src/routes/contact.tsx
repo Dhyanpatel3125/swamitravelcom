@@ -45,9 +45,9 @@ function ContactPage() {
       <section className="py-20 sm:py-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-5 gap-12">
           <aside className="lg:col-span-2 space-y-8">
-            <InfoCard icon={Phone} title="Call us" lines={["+91 98765 43210", "+91 91234 56780"]} />
-            <InfoCard icon={Mail} title="Email" lines={["hello@swamitravels.com", "bookings@swamitravels.com"]} />
-            <InfoCard icon={MapPin} title="Visit office" lines={["21 Heritage Road, MI Road", "Jaipur, Rajasthan 302001"]} />
+            <InfoCard icon={Phone} title="Call us" lines={["+91 81402 10704"]} />
+            <InfoCard icon={Mail} title="Email" lines={["dhyanpatel3125@gmail.com"]} />
+            <InfoCard icon={MapPin} title="Visit office" lines={["Gyanam Homes", "Bharat Petroleum, Dabhoi Ring Road"]} />
             <InfoCard icon={Clock} title="Hours" lines={["Mon – Sun", "9:00 am – 9:00 pm IST"]} />
           </aside>
           <BookingForm />
