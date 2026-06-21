@@ -54,6 +54,8 @@
   --saffron-deep: oklch(0.55 0.18 38);
   --gold: oklch(0.82 0.13 80);
   --ink: oklch(0.18 0.02 40);
+  --whatsapp: #25D366;
+  --whatsapp-dark: #128C7E;
 
   --background: var(--cream);
   --foreground: var(--ink);
