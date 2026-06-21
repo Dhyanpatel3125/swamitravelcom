@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { z } from "zod";
-import { toast } from "sonner";
-import { Calendar, MapPin, Mail, Phone, Send, Clock } from "lucide-react";
+import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { PageHero } from "@/components/site/layout";
+import { packages } from "@/components/site/data";
 import hero from "@/assets/dest-varanasi.jpg";
+import { toast } from "sonner";
+import { z } from "zod";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -28,6 +28,7 @@ const formSchema = z.object({
   email: z.string().trim().email("Enter a valid email").max(255),
   phone: z.string().trim().min(7, "Enter a valid phone").max(20),
   destination: z.string().trim().min(2, "Tell us where you'd like to go").max(80),
+  package: z.string().trim().max(80).optional().or(z.literal("")),
   travelers: z.string().trim().max(10),
   date: z.string().trim().max(20),
   message: z.string().trim().max(800).optional().or(z.literal("")),
@@ -39,7 +40,7 @@ function ContactPage() {
       <PageHero
         eyebrow="Plan With Us"
         title="Let's plan your perfect journey."
-        sub="Share a few details — a travel expert responds within 24 hours, no obligation."
+        sub="Share a few details — we'll open WhatsApp with your trip details ready to send."
         image={hero}
       />
       <section className="py-20 sm:py-28">
@@ -74,8 +75,6 @@ function InfoCard({ icon: Icon, title, lines }: { icon: typeof Phone; title: str
 }
 
 function BookingForm() {
-  const [submitting, setSubmitting] = useState(false);
-
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
@@ -85,21 +84,37 @@ function BookingForm() {
       toast.error(parsed.error.issues[0]?.message ?? "Please check the form.");
       return;
     }
-    setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      (e.target as HTMLFormElement).reset();
-      toast.success(`Thank you, ${parsed.data.name}! We'll reach out within 24 hours.`);
-    }, 700);
+
+    const d = parsed.data;
+    const text = [
+      "Hi Swami Tour & Travels, I would like to book a trip.",
+      `Name: ${d.name}`,
+      `Email: ${d.email}`,
+      `Phone: ${d.phone}`,
+      d.package ? `Package: ${d.package}` : null,
+      `Destination: ${d.destination}`,
+      d.travelers ? `Travelers: ${d.travelers}` : null,
+      d.date ? `Preferred Date: ${d.date}` : null,
+      d.message ? `Message: ${d.message}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const url = `https://wa.me/918140210704?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    (e.target as HTMLFormElement).reset();
+    toast.success(`Opening WhatsApp with your inquiry, ${d.name}!`);
   }
 
   return (
     <form onSubmit={onSubmit} className="lg:col-span-3 bg-card border border-border rounded-2xl p-7 grid sm:grid-cols-2 gap-5 shadow-[var(--shadow-soft)]">
       <Field label="Full Name" name="name" placeholder="Your name" />
       <Field label="Email" name="email" type="email" placeholder="you@email.com" />
-      <Field label="Phone" name="phone" placeholder="+91 …" />
+      <Field label="Phone" name="phone" placeholder="+91 81402 10704" />
       <Field label="Destination" name="destination" placeholder="e.g. Kerala" />
-      <Field label="Travellers" name="travelers" type="number" placeholder="2" />
+      <PackageSelect />
+      <Field label="Travelers" name="travelers" type="number" placeholder="2" />
       <div className="flex flex-col gap-2">
         <Label htmlFor="date" className="text-xs uppercase tracking-wider text-muted-foreground">Preferred Date</Label>
         <div className="relative">
@@ -111,11 +126,38 @@ function BookingForm() {
         <Label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground">Your Message</Label>
         <Textarea id="message" name="message" rows={4} placeholder="Tell us about your trip…" maxLength={800} />
       </div>
-      <Button type="submit" disabled={submitting} size="lg"
-        className="sm:col-span-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full h-12 shadow-[var(--shadow-warm)]">
-        {submitting ? "Sending…" : (<>Send Inquiry <Send className="ml-1 w-4 h-4" /></>)}
+      <Button type="submit" size="lg"
+        className="sm:col-span-2 bg-[var(--whatsapp)] hover:bg-[var(--whatsapp-dark)] text-white rounded-full h-12 shadow-[var(--shadow-soft)]">
+        Send Inquiry on WhatsApp <MessageCircle className="ml-2 w-4 h-4" />
       </Button>
     </form>
+  );
+}
+
+function PackageSelect() {
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor="package" className="text-xs uppercase tracking-wider text-muted-foreground">Package</Label>
+      <div className="relative">
+        <select
+          id="package"
+          name="package"
+          className="w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 appearance-none"
+        >
+          <option value="">Select a package (optional)</option>
+          {packages.map((p) => (
+            <option key={p.title} value={p.title}>
+              {p.title} — {p.nights}
+            </option>
+          ))}
+        </select>
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+    </div>
   );
 }
 
