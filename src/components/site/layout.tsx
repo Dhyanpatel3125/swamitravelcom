@@ -86,9 +86,9 @@ export function SiteFooter() {
         <div>
           <div className="text-xs uppercase tracking-widest text-[var(--gold)] mb-3">Contact</div>
           <ul className="space-y-2 text-sm opacity-90">
-            <li>+91 98765 43210</li>
-            <li>hello@swamitravels.com</li>
-            <li>21 Heritage Road, Jaipur</li>
+            <li>+91 81402 10704</li>
+            <li>dhyanpatel3125@gmail.com</li>
+            <li>Gyanam Homes, Bharat Petroleum, Dabhoi Ring Road</li>
           </ul>
         </div>
       </div>
