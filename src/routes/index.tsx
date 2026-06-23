@@ -3,7 +3,7 @@ import { ArrowRight, Star, Shield, HeartHandshake, Plane, Users, MapPin } from "
 import { Button } from "@/components/ui/button";
 import { SectionHead } from "@/components/site/layout";
 import { destinations, testimonials } from "@/components/site/data";
-import hero from "@/assets/hero-tajmahal.jpg";
+import hero from "@/assets/hero-car.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
