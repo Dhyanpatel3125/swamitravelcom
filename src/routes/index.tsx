@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Star, Shield, HeartHandshake, Plane, Users, MapPin, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHead } from "@/components/site/layout";
-import { destinations, testimonials } from "@/components/site/data";
+import { destinations, testimonials, vehicles } from "@/components/site/data";
 import hero from "@/assets/hero-car.jpg";
 
 export const Route = createFileRoute("/")({
