@@ -106,7 +106,7 @@ function DestinationDetail() {
           <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Gallery</div>
           <h2 className="font-display text-4xl font-bold mt-3">A glimpse of {d.name}</h2>
           <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
-            {d.gallery.map((img, i) => (
+            {d.gallery.map((img: string, i: number) => (
               <div key={i} className={`rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] ${i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-[4/3]" : "aspect-square"}`}>
                 <img src={img} alt={`${d.name} ${i + 1}`} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
               </div>
