@@ -103,7 +103,7 @@ function FeaturedDestinations() {
         </div>
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map(d => (
-            <Link key={d.slug} to="/destinations" className="group relative rounded-2xl overflow-hidden bg-card shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1 block">
+            <Link key={d.slug} to="/destinations/$slug" params={{ slug: d.slug }} className="group relative rounded-2xl overflow-hidden bg-card shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1 block">
               <div className="aspect-[4/5] overflow-hidden">
                 <img src={d.img} alt={d.name} loading="lazy" width={1024} height={1280}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />

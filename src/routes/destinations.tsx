@@ -45,8 +45,8 @@ function DestinationsPage() {
                     <div className="font-semibold text-primary">{d.price}</div>
                     <div className="text-xs text-muted-foreground">{d.days}</div>
                   </div>
-                  <Link to="/contact" className="text-sm font-medium text-primary inline-flex items-center gap-1 hover:underline">
-                    Enquire <ArrowRight className="w-4 h-4" />
+                  <Link to="/destinations/$slug" params={{ slug: d.slug }} className="text-sm font-medium text-primary inline-flex items-center gap-1 hover:underline">
+                    Explore <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
