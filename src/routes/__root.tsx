@@ -16,7 +16,7 @@ import "@fontsource/cormorant-garamond/700.css";
 import "@fontsource/karla/400.css";
 import "@fontsource/karla/500.css";
 import "@fontsource/karla/600.css";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+
 import { SiteNav, SiteFooter, WhatsAppButton } from "@/components/site/layout";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -46,7 +46,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error("Root error boundary:", error);
   }, [error]);
 
   return (
