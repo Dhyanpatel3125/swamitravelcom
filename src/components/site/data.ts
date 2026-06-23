@@ -4,6 +4,9 @@ import goa from "@/assets/dest-goa.jpg";
 import ladakh from "@/assets/dest-ladakh.jpg";
 import varanasi from "@/assets/dest-varanasi.jpg";
 import andaman from "@/assets/dest-andaman.jpg";
+import fleetErtiga from "@/assets/fleet-ertiga.jpg";
+import fleetInnova from "@/assets/fleet-innova.jpg";
+import fleetBus from "@/assets/fleet-bus.jpg";
 
 export type Destination = {
   slug: string;
