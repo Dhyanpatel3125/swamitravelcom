@@ -1,0 +1,159 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowRight, Calendar, Check, MapPin, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { destinations, packages } from "@/components/site/data";
+
+export const Route = createFileRoute("/destinations/$slug")({
+  loader: ({ params }) => {
+    const destination = destinations.find(d => d.slug === params.slug);
+    if (!destination) throw notFound();
+    return { destination };
+  },
+  head: ({ loaderData }) => {
+    const d = loaderData?.destination;
+    const title = d ? `${d.name} — Swami Tour & Travels` : "Destination — Swami Tour & Travels";
+    const description = d?.desc ?? "Explore handpicked destinations across India.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        ...(d ? [{ property: "og:image", content: d.img }] : []),
+      ],
+    };
+  },
+  notFoundComponent: () => (
+    <div className="pt-32 pb-20 text-center">
+      <h1 className="font-display text-4xl font-bold">Destination not found</h1>
+      <Link to="/destinations" className="text-primary mt-4 inline-block">Back to all destinations</Link>
+    </div>
+  ),
+  errorComponent: ({ error, reset }) => (
+    <div className="pt-32 pb-20 text-center">
+      <h1 className="font-display text-3xl font-bold">Something went wrong</h1>
+      <p className="text-muted-foreground mt-2">{error.message}</p>
+      <button onClick={reset} className="text-primary mt-4">Try again</button>
+    </div>
+  ),
+  component: DestinationDetail,
+});
+
+function DestinationDetail() {
+  const { destination: d } = Route.useLoaderData();
+  const related = packages.filter(p => p.destinations.includes(d.slug));
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative pt-16 min-h-[75svh] flex items-end overflow-hidden">
+        <img src={d.img} alt={d.name} className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-black/40" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 w-full">
+          <Link to="/destinations" className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold hover:underline">
+            ← All Destinations
+          </Link>
+          <div className="mt-3 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest bg-white/15 backdrop-blur text-white px-3 py-1 rounded-full border border-white/20">
+            {d.tag}
+          </div>
+          <h1 className="font-display text-5xl sm:text-7xl font-bold mt-4 text-white text-balance max-w-3xl">
+            {d.name}
+          </h1>
+          <p className="mt-5 text-lg text-white/90 max-w-2xl leading-relaxed">{d.desc}</p>
+          <div className="mt-7 flex flex-wrap gap-4 text-sm text-white/90">
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2">
+              <Calendar className="w-4 h-4 text-[var(--gold)]" /> Best time: {d.bestTime}
+            </div>
+            <div className="flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2">
+              <MapPin className="w-4 h-4 text-[var(--gold)]" /> {d.days} · from {d.price}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About + Highlights */}
+      <section className="py-20 sm:py-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-5 gap-12">
+          <div className="lg:col-span-2">
+            <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">About {d.name}</div>
+            <h2 className="font-display text-4xl font-bold mt-3 text-balance">A journey, not a trip.</h2>
+            <p className="mt-5 text-muted-foreground leading-relaxed text-lg">{d.about}</p>
+            <Link to="/contact" className="inline-block mt-7">
+              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-7 h-12">
+                Plan {d.name} Trip <ArrowRight className="ml-1 w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+          <div className="lg:col-span-3">
+            <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold flex items-center gap-2">
+              <Sparkles className="w-4 h-4" /> Trip Highlights
+            </div>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-4">
+              {d.highlights.map(h => (
+                <li key={h} className="flex items-start gap-3 rounded-xl bg-card border border-border p-4">
+                  <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                  <span className="text-sm leading-relaxed">{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="pb-20 sm:pb-28">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Gallery</div>
+          <h2 className="font-display text-4xl font-bold mt-3">A glimpse of {d.name}</h2>
+          <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+            {d.gallery.map((img, i) => (
+              <div key={i} className={`rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] ${i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-[4/3]" : "aspect-square"}`}>
+                <img src={img} alt={`${d.name} ${i + 1}`} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Packages */}
+      <section className="py-20 sm:py-28 bg-[image:var(--gradient-warm)]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Available Packages</div>
+          <h2 className="font-display text-4xl font-bold mt-3 text-balance">Curated tours to {d.name}</h2>
+          {related.length === 0 ? (
+            <div className="mt-10 rounded-2xl bg-card border border-border p-10 text-center">
+              <p className="text-muted-foreground">We're building new packages for this destination — get in touch for a custom itinerary.</p>
+              <Link to="/contact" className="inline-block mt-5">
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-7">Request Custom Quote</Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {related.map(p => (
+                <div key={p.title} className="relative rounded-2xl bg-card border border-border p-7 flex flex-col shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-shadow">
+                  <span className="absolute -top-3 left-7 text-[10px] uppercase tracking-widest bg-primary text-primary-foreground px-3 py-1 rounded-full">{p.badge}</span>
+                  <h3 className="font-display text-2xl font-bold">{p.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-1.5">{p.desc}</p>
+                  <div className="mt-5 flex items-baseline gap-2">
+                    <span className="font-display text-3xl font-bold text-primary">{p.from}</span>
+                    <span className="text-xs text-muted-foreground">/ person · {p.nights}</span>
+                  </div>
+                  <ul className="mt-6 space-y-2.5 text-sm flex-1">
+                    {p.includes.map(i => (
+                      <li key={i} className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" /> {i}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link to="/contact" className="mt-7">
+                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-full">Book This Tour</Button>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}
