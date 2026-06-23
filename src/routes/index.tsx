@@ -162,6 +162,43 @@ function Why() {
   );
 }
 
+function FleetPreview() {
+  return (
+    <section className="py-24 sm:py-32 bg-[image:var(--gradient-warm)]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex items-end justify-between gap-6 flex-wrap">
+          <SectionHead eyebrow="Our Fleet" title="Travel your way" sub="Well-maintained vehicles for every journey — compact, premium, or group travel." />
+          <Link to="/fleet" className="text-primary font-medium inline-flex items-center gap-1 hover:underline">
+            View all <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="mt-12 grid md:grid-cols-3 gap-6">
+          {vehicles.map(v => (
+            <Link key={v.slug} to="/fleet" className="group relative rounded-2xl overflow-hidden bg-card shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1 block">
+              <div className="aspect-[4/3] overflow-hidden">
+                <img src={v.img} alt={v.name} loading="lazy" width={1024} height={768}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <div className="absolute top-4 left-4 text-[10px] uppercase tracking-widest bg-white/15 backdrop-blur text-white px-3 py-1 rounded-full border border-white/20">
+                {v.tag}
+              </div>
+              <div className="absolute bottom-0 inset-x-0 p-6 text-white">
+                <h3 className="font-display text-2xl font-bold flex items-center gap-2">
+                  <Users className="w-5 h-5 text-[var(--gold)]" /> {v.name}
+                </h3>
+                <div className="mt-2 text-sm opacity-80 flex items-center gap-1">
+                  <CheckCircle className="w-3.5 h-3.5" /> {v.seats} Seats · AC · All-India Permit
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Reviews() {
   return (
     <section className="py-24 sm:py-32">
