@@ -89,7 +89,7 @@ function DestinationDetail() {
               <Sparkles className="w-4 h-4" /> Trip Highlights
             </div>
             <ul className="mt-6 grid sm:grid-cols-2 gap-4">
-              {d.highlights.map(h => (
+              {d.highlights.map((h: string) => (
                 <li key={h} className="flex items-start gap-3 rounded-xl bg-card border border-border p-4">
                   <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
                   <span className="text-sm leading-relaxed">{h}</span>
