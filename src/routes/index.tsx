@@ -25,6 +25,7 @@ function Home() {
       <Stats />
       <FeaturedDestinations />
       <Why />
+      <FleetPreview />
       <Reviews />
       <CTA />
     </>
