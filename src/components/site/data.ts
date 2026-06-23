@@ -176,6 +176,46 @@ export const packages = [
   },
 ];
 
+export type Vehicle = {
+  slug: string;
+  name: string;
+  tag: string;
+  img: string;
+  seats: string;
+  desc: string;
+  features: string[];
+};
+
+export const vehicles: Vehicle[] = [
+  {
+    slug: "ertiga",
+    name: "Maruti Ertiga",
+    tag: "Compact MPV",
+    img: fleetErtiga,
+    seats: "6 + 1",
+    desc: "The perfect companion for small families and groups. Spacious, fuel-efficient, and smooth on every terrain — from hill roads to city streets.",
+    features: ["Air Conditioning", "Power Steering", "Music System", "Ample Luggage Space", "All-India Permits"],
+  },
+  {
+    slug: "innova",
+    name: "Toyota Innova Crysta",
+    tag: "Premium MPV",
+    img: fleetInnova,
+    seats: "6 + 1",
+    desc: "India's favourite premium MPV. Unmatched comfort, powerful performance, and generous cabin space make it ideal for long-distance family tours.",
+    features: ["Premium Leather Seats", "Air Conditioning", "LED Headlamps", "Extra Legroom", "All-India Permits"],
+  },
+  {
+    slug: "bus",
+    name: "Luxury Tourist Bus",
+    tag: "Group Travel",
+    img: fleetBus,
+    seats: "27 / 35 / 45",
+    desc: "Spacious, comfortable coaches for large groups, corporate outings, and destination weddings. Recline and enjoy the journey together.",
+    features: ["Reclining Push-Back Seats", "AC & Entertainment System", "LED Interior Lighting", "GPS Tracking", "Experienced Driver"],
+  },
+];
+
 export const testimonials = [
   { name: "Priya & Arjun Sharma", trip: "Kerala Honeymoon", text: "Every detail was perfect — from the houseboat sunrise to the spice plantation tour. Swami Travels turned our honeymoon into magic." },
   { name: "Rakesh Mehta", trip: "Rajasthan Family Tour", text: "Brilliant planning. Our kids loved the camel safari and the team handled every hiccup before we even noticed. Booking again next year." },
