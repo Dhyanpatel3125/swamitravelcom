@@ -34,7 +34,7 @@ function Home() {
 function Hero() {
   return (
     <section className="relative min-h-[100svh] flex items-center pt-16 overflow-hidden">
-      <img src={hero} alt="Taj Mahal at sunrise" width={1920} height={1080}
+      <img src={hero} alt="Scenic coastal road trip at sunset" width={1920} height={1080}
         className="absolute inset-0 w-full h-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
