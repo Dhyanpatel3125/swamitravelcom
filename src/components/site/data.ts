@@ -4,6 +4,9 @@ import goa from "@/assets/dest-goa.jpg";
 import ladakh from "@/assets/dest-ladakh.jpg";
 import varanasi from "@/assets/dest-varanasi.jpg";
 import andaman from "@/assets/dest-andaman.jpg";
+import fleetErtiga from "@/assets/fleet-ertiga.jpg";
+import fleetInnova from "@/assets/fleet-innova.jpg";
+import fleetBus from "@/assets/fleet-bus.jpg";
 
 export type Destination = {
   slug: string;
@@ -170,6 +173,46 @@ export const packages = [
     includes: ["Heritage Hotel", "Sunrise Boat Ride", "Ganga Aarti", "Temple Tours", "Guide"],
     badge: "Spiritual",
     destinations: ["varanasi"],
+  },
+];
+
+export type Vehicle = {
+  slug: string;
+  name: string;
+  tag: string;
+  img: string;
+  seats: string;
+  desc: string;
+  features: string[];
+};
+
+export const vehicles: Vehicle[] = [
+  {
+    slug: "ertiga",
+    name: "Maruti Ertiga",
+    tag: "Compact MPV",
+    img: fleetErtiga,
+    seats: "6 + 1",
+    desc: "The perfect companion for small families and groups. Spacious, fuel-efficient, and smooth on every terrain — from hill roads to city streets.",
+    features: ["Air Conditioning", "Power Steering", "Music System", "Ample Luggage Space", "All-India Permits"],
+  },
+  {
+    slug: "innova",
+    name: "Toyota Innova Crysta",
+    tag: "Premium MPV",
+    img: fleetInnova,
+    seats: "6 + 1",
+    desc: "India's favourite premium MPV. Unmatched comfort, powerful performance, and generous cabin space make it ideal for long-distance family tours.",
+    features: ["Premium Leather Seats", "Air Conditioning", "LED Headlamps", "Extra Legroom", "All-India Permits"],
+  },
+  {
+    slug: "bus",
+    name: "Luxury Tourist Bus",
+    tag: "Group Travel",
+    img: fleetBus,
+    seats: "27 / 35 / 45",
+    desc: "Spacious, comfortable coaches for large groups, corporate outings, and destination weddings. Recline and enjoy the journey together.",
+    features: ["Reclining Push-Back Seats", "AC & Entertainment System", "LED Interior Lighting", "GPS Tracking", "Experienced Driver"],
   },
 ];
 

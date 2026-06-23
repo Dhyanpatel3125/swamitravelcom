@@ -8,6 +8,7 @@ import logo from "@/assets/logo.png";
 const links = [
   { to: "/", label: "Home" },
   { to: "/destinations", label: "Destinations" },
+  { to: "/fleet", label: "Fleet" },
   { to: "/packages", label: "Packages" },
   { to: "/contact", label: "Contact" },
 ] as const;
