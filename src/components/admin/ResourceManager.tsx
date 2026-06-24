@@ -43,7 +43,6 @@ export function ResourceManager<T extends { id: string }>({
   }
 
   async function save(row: Partial<T>) {
-    // serialise json fields if user typed strings
     const payload: Record<string, unknown> = { ...row };
     for (const f of fields) {
       if (f.type === "json" && typeof payload[f.key] === "string") {
@@ -59,7 +58,10 @@ export function ResourceManager<T extends { id: string }>({
       }
     }
     const { error } = await supabase.from(table as never).upsert(payload as never);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     invalidate();
     setEditing(null);
     toast.success("Saved");
