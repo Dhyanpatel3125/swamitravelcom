@@ -18,6 +18,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slug'
+import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
 import { Route as AdminDestinationsRouteImport } from './routes/admin.destinations'
 import { Route as AdminBookingsRouteImport } from './routes/admin.bookings'
 
@@ -66,6 +67,11 @@ const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => DestinationsRoute,
 } as any)
+const AdminPackagesRoute = AdminPackagesRouteImport.update({
+  id: '/packages',
+  path: '/packages',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminDestinationsRoute = AdminDestinationsRouteImport.update({
   id: '/destinations',
   path: '/destinations',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
+  '/admin/packages': typeof AdminPackagesRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
+  '/admin/packages': typeof AdminPackagesRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
+  '/admin/packages': typeof AdminPackagesRoute
   '/destinations/$slug': typeof DestinationsSlugRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
     | '/packages'
     | '/admin/bookings'
     | '/admin/destinations'
+    | '/admin/packages'
     | '/destinations/$slug'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/packages'
     | '/admin/bookings'
     | '/admin/destinations'
+    | '/admin/packages'
     | '/destinations/$slug'
     | '/admin'
   id:
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/packages'
     | '/admin/bookings'
     | '/admin/destinations'
+    | '/admin/packages'
     | '/destinations/$slug'
     | '/admin/'
   fileRoutesById: FileRoutesById
@@ -232,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationsSlugRouteImport
       parentRoute: typeof DestinationsRoute
     }
+    '/admin/packages': {
+      id: '/admin/packages'
+      path: '/packages'
+      fullPath: '/admin/packages'
+      preLoaderRoute: typeof AdminPackagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/destinations': {
       id: '/admin/destinations'
       path: '/destinations'
@@ -252,12 +271,14 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminBookingsRoute: typeof AdminBookingsRoute
   AdminDestinationsRoute: typeof AdminDestinationsRoute
+  AdminPackagesRoute: typeof AdminPackagesRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminBookingsRoute: AdminBookingsRoute,
   AdminDestinationsRoute: AdminDestinationsRoute,
+  AdminPackagesRoute: AdminPackagesRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
