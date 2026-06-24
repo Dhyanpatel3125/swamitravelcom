@@ -103,8 +103,9 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-10 pt-6 border-t border-white/10 text-xs opacity-70 text-center">
-        © {new Date().getFullYear()} Swami Tour &amp; Travels. Crafted with care.
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-10 pt-6 border-t border-white/10 text-xs opacity-70 flex flex-wrap items-center justify-between gap-2">
+        <span>© {new Date().getFullYear()} Swami Tour &amp; Travels. Crafted with care.</span>
+        <Link to="/auth" className="hover:text-[var(--cream)] opacity-60 hover:opacity-100">Owner login</Link>
       </div>
     </footer>
   );
