@@ -1,11 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle } from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2 } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { PageHero } from "@/components/site/layout";
-import { packages } from "@/components/site/data";
+import { packagesQuery } from "@/lib/content-queries";
+import { supabase } from "@/integrations/supabase/client";
 import hero from "@/assets/dest-varanasi.jpg";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -20,6 +23,9 @@ export const Route = createFileRoute("/contact")({
       { property: "og:image", content: hero },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(packagesQuery),
+  errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
+  notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
   component: ContactPage,
 });
 
@@ -40,7 +46,7 @@ function ContactPage() {
       <PageHero
         eyebrow="Plan With Us"
         title="Let's plan your perfect journey."
-        sub="Share a few details — we'll open WhatsApp with your trip details ready to send."
+        sub="Share a few details — we'll save your inquiry and open WhatsApp to follow up instantly."
         image={hero}
       />
       <section className="py-20 sm:py-28">
@@ -75,9 +81,12 @@ function InfoCard({ icon: Icon, title, lines }: { icon: typeof Phone; title: str
 }
 
 function BookingForm() {
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const raw = Object.fromEntries(fd.entries());
     const parsed = formSchema.safeParse(raw);
     if (!parsed.success) {
@@ -86,6 +95,25 @@ function BookingForm() {
     }
 
     const d = parsed.data;
+    setSubmitting(true);
+
+    const travelers = d.travelers ? parseInt(d.travelers, 10) : null;
+    const { error } = await supabase.from("bookings" as never).insert({
+      name: d.name,
+      email: d.email,
+      phone: d.phone,
+      destination: d.destination,
+      travel_date: d.date || null,
+      travelers: Number.isFinite(travelers) ? travelers : null,
+      message: [d.package ? `Package: ${d.package}` : null, d.message].filter(Boolean).join("\n\n") || null,
+    } as never);
+    setSubmitting(false);
+
+    if (error) {
+      toast.error("Couldn't send inquiry. Please try again.");
+      return;
+    }
+
     const text = [
       "Hi Swami Tour & Travels, I would like to book a trip.",
       `Name: ${d.name}`,
@@ -96,15 +124,11 @@ function BookingForm() {
       d.travelers ? `Travelers: ${d.travelers}` : null,
       d.date ? `Preferred Date: ${d.date}` : null,
       d.message ? `Message: ${d.message}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    ].filter(Boolean).join("\n");
 
-    const url = `https://wa.me/918140210704?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-
-    (e.target as HTMLFormElement).reset();
-    toast.success(`Opening WhatsApp with your inquiry, ${d.name}!`);
+    window.open(`https://wa.me/918140210704?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    form.reset();
+    toast.success(`Inquiry saved, ${d.name}! Opening WhatsApp…`);
   }
 
   return (
@@ -126,15 +150,16 @@ function BookingForm() {
         <Label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground">Your Message</Label>
         <Textarea id="message" name="message" rows={4} placeholder="Tell us about your trip…" maxLength={800} />
       </div>
-      <Button type="submit" size="lg"
+      <Button type="submit" size="lg" disabled={submitting}
         className="sm:col-span-2 bg-[var(--whatsapp)] hover:bg-[var(--whatsapp-dark)] text-white rounded-full h-12 shadow-[var(--shadow-soft)]">
-        Send Inquiry on WhatsApp <MessageCircle className="ml-2 w-4 h-4" />
+        {submitting ? <><Loader2 className="mr-2 w-4 h-4 animate-spin" /> Sending…</> : <>Send Inquiry <MessageCircle className="ml-2 w-4 h-4" /></>}
       </Button>
     </form>
   );
 }
 
 function PackageSelect() {
+  const { data: packages } = useSuspenseQuery(packagesQuery);
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor="package" className="text-xs uppercase tracking-wider text-muted-foreground">Package</Label>
@@ -146,7 +171,7 @@ function PackageSelect() {
         >
           <option value="">Select a package (optional)</option>
           {packages.map((p) => (
-            <option key={p.title} value={p.title}>
+            <option key={p.id} value={p.title}>
               {p.title} — {p.nights}
             </option>
           ))}
