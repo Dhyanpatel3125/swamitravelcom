@@ -11,14 +11,14 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
-const navItems = [
+const navItems: Array<{ to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean }> = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/bookings", label: "Bookings", icon: Inbox },
   { to: "/admin/destinations", label: "Destinations", icon: Map },
   { to: "/admin/packages", label: "Packages", icon: Package },
   { to: "/admin/vehicles", label: "Fleet", icon: Bus },
   { to: "/admin/testimonials", label: "Reviews", icon: MessageSquareQuote },
-] as const;
+];
 
 function AdminLayout() {
   const { session, isAdmin, loading } = useAuth();
