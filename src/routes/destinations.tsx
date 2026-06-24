@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { MapPin, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/site/layout";
-import { destinations } from "@/components/site/data";
+import { destinationsQuery } from "@/lib/content-queries";
+import { resolveImage } from "@/lib/asset-resolver";
 import hero from "@/assets/dest-kerala.jpg";
 
 export const Route = createFileRoute("/destinations")({
@@ -14,10 +16,14 @@ export const Route = createFileRoute("/destinations")({
       { property: "og:image", content: hero },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(destinationsQuery),
+  errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
+  notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
   component: DestinationsPage,
 });
 
 function DestinationsPage() {
+  const { data: destinations } = useSuspenseQuery(destinationsQuery);
   return (
     <>
       <PageHero
@@ -31,7 +37,7 @@ function DestinationsPage() {
           {destinations.map(d => (
             <article key={d.slug} className="group rounded-2xl overflow-hidden bg-card border border-border shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1 flex flex-col">
               <div className="relative aspect-[4/3] overflow-hidden">
-                <img src={d.img} alt={d.name} loading="lazy" width={1024} height={768}
+                <img src={resolveImage(d.img)} alt={d.name} loading="lazy" width={1024} height={768}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <span className="absolute top-4 left-4 text-[10px] uppercase tracking-widest bg-white/85 backdrop-blur text-ink px-3 py-1 rounded-full">{d.tag}</span>
               </div>
@@ -39,7 +45,7 @@ function DestinationsPage() {
                 <h3 className="font-display text-2xl font-bold flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-primary" /> {d.name}
                 </h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{d.desc}</p>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{d.description}</p>
                 <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
                   <div className="text-sm">
                     <div className="font-semibold text-primary">{d.price}</div>

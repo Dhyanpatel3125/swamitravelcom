@@ -1,10 +1,14 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Calendar, Check, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { destinations, packages } from "@/components/site/data";
+import { destinationsQuery, packagesQuery } from "@/lib/content-queries";
+import { resolveImage } from "@/lib/asset-resolver";
 
 export const Route = createFileRoute("/destinations/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
+    const destinations = await context.queryClient.ensureQueryData(destinationsQuery);
+    await context.queryClient.ensureQueryData(packagesQuery);
     const destination = destinations.find(d => d.slug === params.slug);
     if (!destination) throw notFound();
     return { destination };
@@ -12,14 +16,14 @@ export const Route = createFileRoute("/destinations/$slug")({
   head: ({ loaderData }) => {
     const d = loaderData?.destination;
     const title = d ? `${d.name} — Swami Tour & Travels` : "Destination — Swami Tour & Travels";
-    const description = d?.desc ?? "Explore handpicked destinations across India.";
+    const description = d?.description ?? "Explore handpicked destinations across India.";
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        ...(d ? [{ property: "og:image", content: d.img }] : []),
+        ...(d ? [{ property: "og:image", content: resolveImage(d.img) }] : []),
       ],
     };
   },
@@ -41,13 +45,14 @@ export const Route = createFileRoute("/destinations/$slug")({
 
 function DestinationDetail() {
   const { destination: d } = Route.useLoaderData();
+  const { data: packages } = useSuspenseQuery(packagesQuery);
   const related = packages.filter(p => p.destinations.includes(d.slug));
+  const heroImg = resolveImage(d.img);
 
   return (
     <>
-      {/* Hero */}
       <section className="relative pt-16 min-h-[75svh] flex items-end overflow-hidden">
-        <img src={d.img} alt={d.name} className="absolute inset-0 w-full h-full object-cover" />
+        <img src={heroImg} alt={d.name} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-black/40" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-16 w-full">
           <Link to="/destinations" className="text-xs uppercase tracking-[0.25em] text-[var(--gold)] font-semibold hover:underline">
@@ -59,10 +64,10 @@ function DestinationDetail() {
           <h1 className="font-display text-5xl sm:text-7xl font-bold mt-4 text-white text-balance max-w-3xl">
             {d.name}
           </h1>
-          <p className="mt-5 text-lg text-white/90 max-w-2xl leading-relaxed">{d.desc}</p>
+          <p className="mt-5 text-lg text-white/90 max-w-2xl leading-relaxed">{d.description}</p>
           <div className="mt-7 flex flex-wrap gap-4 text-sm text-white/90">
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2">
-              <Calendar className="w-4 h-4 text-[var(--gold)]" /> Best time: {d.bestTime}
+              <Calendar className="w-4 h-4 text-[var(--gold)]" /> Best time: {d.best_time}
             </div>
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2">
               <MapPin className="w-4 h-4 text-[var(--gold)]" /> {d.days} · from {d.price}
@@ -71,7 +76,6 @@ function DestinationDetail() {
         </div>
       </section>
 
-      {/* About + Highlights */}
       <section className="py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2">
@@ -100,7 +104,6 @@ function DestinationDetail() {
         </div>
       </section>
 
-      {/* Gallery */}
       <section className="pb-20 sm:pb-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Gallery</div>
@@ -108,14 +111,13 @@ function DestinationDetail() {
           <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
             {d.gallery.map((img: string, i: number) => (
               <div key={i} className={`rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] ${i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-[4/3]" : "aspect-square"}`}>
-                <img src={img} alt={`${d.name} ${i + 1}`} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <img src={resolveImage(img)} alt={`${d.name} ${i + 1}`} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Packages */}
       <section className="py-20 sm:py-28 bg-[image:var(--gradient-warm)]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Available Packages</div>
@@ -130,12 +132,12 @@ function DestinationDetail() {
           ) : (
             <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {related.map(p => (
-                <div key={p.title} className="relative rounded-2xl bg-card border border-border p-7 flex flex-col shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-shadow">
-                  <span className="absolute -top-3 left-7 text-[10px] uppercase tracking-widest bg-primary text-primary-foreground px-3 py-1 rounded-full">{p.badge}</span>
+                <div key={p.id} className="relative rounded-2xl bg-card border border-border p-7 flex flex-col shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-shadow">
+                  {p.badge && <span className="absolute -top-3 left-7 text-[10px] uppercase tracking-widest bg-primary text-primary-foreground px-3 py-1 rounded-full">{p.badge}</span>}
                   <h3 className="font-display text-2xl font-bold">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1.5">{p.desc}</p>
+                  <p className="text-sm text-muted-foreground mt-1.5">{p.description}</p>
                   <div className="mt-5 flex items-baseline gap-2">
-                    <span className="font-display text-3xl font-bold text-primary">{p.from}</span>
+                    <span className="font-display text-3xl font-bold text-primary">{p.from_price}</span>
                     <span className="text-xs text-muted-foreground">/ person · {p.nights}</span>
                   </div>
                   <ul className="mt-6 space-y-2.5 text-sm flex-1">
