@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Users, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero, SectionHead } from "@/components/site/layout";
-import { vehicles } from "@/components/site/data";
+import { vehiclesQuery } from "@/lib/content-queries";
+import { resolveImage } from "@/lib/asset-resolver";
 import fleetHero from "@/assets/hero-car.jpg";
 
 export const Route = createFileRoute("/fleet")({
@@ -14,10 +16,14 @@ export const Route = createFileRoute("/fleet")({
       { property: "og:description", content: "Well-maintained vehicles for every journey — Ertiga, Innova Crysta, and luxury tourist buses." },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(vehiclesQuery),
+  errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
+  notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
   component: FleetPage,
 });
 
 function FleetPage() {
+  const { data: vehicles } = useSuspenseQuery(vehiclesQuery);
   return (
     <>
       <PageHero
@@ -33,7 +39,7 @@ function FleetPage() {
             {vehicles.map(v => (
               <div key={v.slug} className="rounded-2xl bg-card border border-border overflow-hidden shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1">
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={v.img} alt={v.name} loading="lazy" width={1024} height={768}
+                  <img src={resolveImage(v.img)} alt={v.name} loading="lazy" width={1024} height={768}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                 </div>
                 <div className="p-6">
@@ -46,7 +52,7 @@ function FleetPage() {
                       <Users className="w-4 h-4" /> {v.seats}
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{v.desc}</p>
+                  <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{v.description}</p>
                   <ul className="mt-4 space-y-1.5">
                     {v.features.map(f => (
                       <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
