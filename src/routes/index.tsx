@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Star, Shield, HeartHandshake, Plane, Users, MapPin, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHead } from "@/components/site/layout";
-import { destinations, testimonials, vehicles } from "@/components/site/data";
+import { destinationsQuery, testimonialsQuery, vehiclesQuery } from "@/lib/content-queries";
+import { resolveImage } from "@/lib/asset-resolver";
 import hero from "@/assets/hero-car.jpg";
 
 export const Route = createFileRoute("/")({
@@ -15,6 +17,14 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: hero },
     ],
   }),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(destinationsQuery),
+      context.queryClient.ensureQueryData(testimonialsQuery),
+      context.queryClient.ensureQueryData(vehiclesQuery),
+    ]),
+  errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
+  notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
   component: Home,
 });
 
@@ -91,6 +101,7 @@ function Stats() {
 }
 
 function FeaturedDestinations() {
+  const { data: destinations } = useSuspenseQuery(destinationsQuery);
   const featured = destinations.slice(0, 3);
   return (
     <section className="py-24 sm:py-32">
@@ -106,7 +117,7 @@ function FeaturedDestinations() {
           {featured.map(d => (
             <Link key={d.slug} to="/destinations/$slug" params={{ slug: d.slug }} className="group relative rounded-2xl overflow-hidden bg-card shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1 block">
               <div className="aspect-[4/5] overflow-hidden">
-                <img src={d.img} alt={d.name} loading="lazy" width={1024} height={1280}
+                <img src={resolveImage(d.img)} alt={d.name} loading="lazy" width={1024} height={1280}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
@@ -163,6 +174,7 @@ function Why() {
 }
 
 function FleetPreview() {
+  const { data: vehicles } = useSuspenseQuery(vehiclesQuery);
   return (
     <section className="py-24 sm:py-32 bg-[image:var(--gradient-warm)]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -176,7 +188,7 @@ function FleetPreview() {
           {vehicles.map(v => (
             <Link key={v.slug} to="/fleet" className="group relative rounded-2xl overflow-hidden bg-card shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1 block">
               <div className="aspect-[4/3] overflow-hidden">
-                <img src={v.img} alt={v.name} loading="lazy" width={1024} height={768}
+                <img src={resolveImage(v.img)} alt={v.name} loading="lazy" width={1024} height={768}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
@@ -200,13 +212,14 @@ function FleetPreview() {
 }
 
 function Reviews() {
+  const { data: testimonials } = useSuspenseQuery(testimonialsQuery);
   return (
     <section className="py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <SectionHead eyebrow="Travellers Say" title="Memories shared, again and again" />
         <div className="mt-12 grid md:grid-cols-3 gap-6">
           {testimonials.map(t => (
-            <figure key={t.name} className="rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)]">
+            <figure key={t.id} className="rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)]">
               <div className="flex text-[var(--gold)]">
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
               </div>
