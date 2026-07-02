@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as FleetRouteImport } from './routes/fleet'
+import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -32,6 +33,11 @@ const PackagesRoute = PackagesRouteImport.update({
 const FleetRoute = FleetRouteImport.update({
   id: '/fleet',
   path: '/fleet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedbackRoute = FeedbackRouteImport.update({
+  id: '/feedback',
+  path: '/feedback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsRoute = DestinationsRouteImport.update({
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRouteWithChildren
+  '/feedback': typeof FeedbackRoute
   '/fleet': typeof FleetRoute
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRouteWithChildren
+  '/feedback': typeof FeedbackRoute
   '/fleet': typeof FleetRoute
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/destinations': typeof DestinationsRouteWithChildren
+  '/feedback': typeof FeedbackRoute
   '/fleet': typeof FleetRoute
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/destinations'
+    | '/feedback'
     | '/fleet'
     | '/packages'
     | '/admin/bookings'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/destinations'
+    | '/feedback'
     | '/fleet'
     | '/packages'
     | '/admin/bookings'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/destinations'
+    | '/feedback'
     | '/fleet'
     | '/packages'
     | '/admin/bookings'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   DestinationsRoute: typeof DestinationsRouteWithChildren
+  FeedbackRoute: typeof FeedbackRoute
   FleetRoute: typeof FleetRoute
   PackagesRoute: typeof PackagesRoute
 }
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       path: '/fleet'
       fullPath: '/fleet'
       preLoaderRoute: typeof FleetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feedback': {
+      id: '/feedback'
+      path: '/feedback'
+      fullPath: '/feedback'
+      preLoaderRoute: typeof FeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations': {
@@ -344,6 +364,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   DestinationsRoute: DestinationsRouteWithChildren,
+  FeedbackRoute: FeedbackRoute,
   FleetRoute: FleetRoute,
   PackagesRoute: PackagesRoute,
 }
