@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, Inbox, Map, Package, Bus, MessageSquareQuote, LogOut, Loader2 } from "lucide-react";
+import { LayoutDashboard, Inbox, Map, Package, Bus, MessageSquareQuote, Star, LogOut, Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
@@ -14,6 +14,7 @@ export const Route = createFileRoute("/admin")({
 const navItems: Array<{ to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean }> = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/bookings", label: "Bookings", icon: Inbox },
+  { to: "/admin/feedbacks", label: "Feedback", icon: Star },
   { to: "/admin/destinations", label: "Destinations", icon: Map },
   { to: "/admin/packages", label: "Packages", icon: Package },
   { to: "/admin/vehicles", label: "Fleet", icon: Bus },
