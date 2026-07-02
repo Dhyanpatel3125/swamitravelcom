@@ -22,6 +22,7 @@ import { Route as DestinationsSlugRouteImport } from './routes/destinations.$slu
 import { Route as AdminVehiclesRouteImport } from './routes/admin.vehicles'
 import { Route as AdminTestimonialsRouteImport } from './routes/admin.testimonials'
 import { Route as AdminPackagesRouteImport } from './routes/admin.packages'
+import { Route as AdminFeedbacksRouteImport } from './routes/admin.feedbacks'
 import { Route as AdminDestinationsRouteImport } from './routes/admin.destinations'
 import { Route as AdminBookingsRouteImport } from './routes/admin.bookings'
 
@@ -90,6 +91,11 @@ const AdminPackagesRoute = AdminPackagesRouteImport.update({
   path: '/packages',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminFeedbacksRoute = AdminFeedbacksRouteImport.update({
+  id: '/feedbacks',
+  path: '/feedbacks',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminDestinationsRoute = AdminDestinationsRouteImport.update({
   id: '/destinations',
   path: '/destinations',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
+  '/admin/feedbacks': typeof AdminFeedbacksRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/testimonials': typeof AdminTestimonialsRoute
   '/admin/vehicles': typeof AdminVehiclesRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
+  '/admin/feedbacks': typeof AdminFeedbacksRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/testimonials': typeof AdminTestimonialsRoute
   '/admin/vehicles': typeof AdminVehiclesRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/packages': typeof PackagesRoute
   '/admin/bookings': typeof AdminBookingsRoute
   '/admin/destinations': typeof AdminDestinationsRoute
+  '/admin/feedbacks': typeof AdminFeedbacksRoute
   '/admin/packages': typeof AdminPackagesRoute
   '/admin/testimonials': typeof AdminTestimonialsRoute
   '/admin/vehicles': typeof AdminVehiclesRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/packages'
     | '/admin/bookings'
     | '/admin/destinations'
+    | '/admin/feedbacks'
     | '/admin/packages'
     | '/admin/testimonials'
     | '/admin/vehicles'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/packages'
     | '/admin/bookings'
     | '/admin/destinations'
+    | '/admin/feedbacks'
     | '/admin/packages'
     | '/admin/testimonials'
     | '/admin/vehicles'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/packages'
     | '/admin/bookings'
     | '/admin/destinations'
+    | '/admin/feedbacks'
     | '/admin/packages'
     | '/admin/testimonials'
     | '/admin/vehicles'
@@ -309,6 +321,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPackagesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/feedbacks': {
+      id: '/admin/feedbacks'
+      path: '/feedbacks'
+      fullPath: '/admin/feedbacks'
+      preLoaderRoute: typeof AdminFeedbacksRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/destinations': {
       id: '/admin/destinations'
       path: '/destinations'
@@ -329,6 +348,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminBookingsRoute: typeof AdminBookingsRoute
   AdminDestinationsRoute: typeof AdminDestinationsRoute
+  AdminFeedbacksRoute: typeof AdminFeedbacksRoute
   AdminPackagesRoute: typeof AdminPackagesRoute
   AdminTestimonialsRoute: typeof AdminTestimonialsRoute
   AdminVehiclesRoute: typeof AdminVehiclesRoute
@@ -338,6 +358,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminBookingsRoute: AdminBookingsRoute,
   AdminDestinationsRoute: AdminDestinationsRoute,
+  AdminFeedbacksRoute: AdminFeedbacksRoute,
   AdminPackagesRoute: AdminPackagesRoute,
   AdminTestimonialsRoute: AdminTestimonialsRoute,
   AdminVehiclesRoute: AdminVehiclesRoute,
@@ -371,3 +392,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
