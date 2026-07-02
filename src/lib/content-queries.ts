@@ -38,7 +38,22 @@ export type VehicleRow = {
   seats: string;
   description: string;
   features: string[];
+  price_per_day: string | null;
+  price_per_km: string | null;
   sort_order: number;
+};
+
+export type FeedbackRow = {
+  id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  tour: string | null;
+  location: string | null;
+  rating: number;
+  message: string;
+  published: boolean;
+  created_at: string;
 };
 
 export type TestimonialRow = {
