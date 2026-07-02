@@ -24,6 +24,8 @@ function AdminVehicles() {
         { key: "tag", label: "Tag", placeholder: "Compact MPV" },
         { key: "img", label: "Image filename", placeholder: "fleet-ertiga.jpg" },
         { key: "seats", label: "Seats", placeholder: "6 + 1" },
+        { key: "price_per_day", label: "Price per day", placeholder: "₹2,800" },
+        { key: "price_per_km", label: "Price per km", placeholder: "₹12" },
         { key: "description", label: "Description", type: "textarea" },
         { key: "features", label: "Features (JSON array)", type: "json", placeholder: '["Air Conditioning", "Music System"]' },
         { key: "sort_order", label: "Sort order", type: "number" },

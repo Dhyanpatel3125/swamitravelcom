@@ -114,6 +114,20 @@ function FleetPage() {
                       </div>
                     </div>
                     <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{v.description}</p>
+                    {(v.price_per_day || v.price_per_km) && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {v.price_per_day && (
+                          <div className="rounded-full bg-primary/10 text-primary text-xs font-semibold px-3 py-1.5">
+                            {v.price_per_day} <span className="opacity-70 font-normal">/ day</span>
+                          </div>
+                        )}
+                        {v.price_per_km && (
+                          <div className="rounded-full bg-secondary text-foreground/80 text-xs font-semibold px-3 py-1.5">
+                            {v.price_per_km} <span className="opacity-70 font-normal">/ km</span>
+                          </div>
+                        )}
+                      </div>
+                    )}
                     <ul className="mt-4 space-y-1.5">
                       {v.features.map(f => (
                         <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">

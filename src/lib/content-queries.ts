@@ -38,7 +38,22 @@ export type VehicleRow = {
   seats: string;
   description: string;
   features: string[];
+  price_per_day: string | null;
+  price_per_km: string | null;
   sort_order: number;
+};
+
+export type FeedbackRow = {
+  id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  tour: string | null;
+  location: string | null;
+  rating: number;
+  message: string;
+  published: boolean;
+  created_at: string;
 };
 
 export type TestimonialRow = {
@@ -133,6 +148,31 @@ export const bookingsQuery = queryOptions({
       .order("created_at", { ascending: false });
     if (error) throw error;
     return (data ?? []) as unknown as BookingRow[];
+  },
+});
+
+export const publishedFeedbacksQuery = queryOptions({
+  queryKey: ["feedbacks", "published"],
+  queryFn: async (): Promise<FeedbackRow[]> => {
+    const { data, error } = await supabase
+      .from("feedbacks" as never)
+      .select("*")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return (data ?? []) as unknown as FeedbackRow[];
+  },
+});
+
+export const allFeedbacksQuery = queryOptions({
+  queryKey: ["feedbacks", "all"],
+  queryFn: async (): Promise<FeedbackRow[]> => {
+    const { data, error } = await supabase
+      .from("feedbacks" as never)
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return (data ?? []) as unknown as FeedbackRow[];
   },
 });
 

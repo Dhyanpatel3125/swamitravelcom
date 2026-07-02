@@ -107,6 +107,48 @@ export type Database = {
         }
         Relationships: []
       }
+      feedbacks: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          location: string | null
+          message: string
+          name: string
+          phone: string | null
+          published: boolean
+          rating: number
+          tour: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          location?: string | null
+          message: string
+          name: string
+          phone?: string | null
+          published?: boolean
+          rating: number
+          tour?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          location?: string | null
+          message?: string
+          name?: string
+          phone?: string | null
+          published?: boolean
+          rating?: number
+          tour?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       packages: {
         Row: {
           badge: string | null
@@ -211,6 +253,8 @@ export type Database = {
           id: string
           img: string
           name: string
+          price_per_day: string | null
+          price_per_km: string | null
           seats: string
           slug: string
           sort_order: number
@@ -224,6 +268,8 @@ export type Database = {
           id?: string
           img: string
           name: string
+          price_per_day?: string | null
+          price_per_km?: string | null
           seats: string
           slug: string
           sort_order?: number
@@ -237,6 +283,8 @@ export type Database = {
           id?: string
           img?: string
           name?: string
+          price_per_day?: string | null
+          price_per_km?: string | null
           seats?: string
           slug?: string
           sort_order?: number
