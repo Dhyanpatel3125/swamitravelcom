@@ -60,6 +60,35 @@ function ContactPage() {
           <BookingForm />
         </div>
       </section>
+      <section className="pb-24">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="rounded-2xl overflow-hidden border border-border shadow-[var(--shadow-soft)]">
+            <div className="p-5 flex items-center justify-between gap-4 flex-wrap bg-card">
+              <div>
+                <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Find us</div>
+                <div className="font-display text-xl font-bold mt-1">Gyanam Homes, Bharat Petroleum, Dabhoi Ring Road</div>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Bharat+Petroleum+Dabhoi+Ring+Road+Vadodara"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                <MapPin className="w-4 h-4" /> Open in Google Maps
+              </a>
+            </div>
+            <iframe
+              title="Swami Tour & Travels office location"
+              src="https://www.google.com/maps?q=Bharat+Petroleum+Dabhoi+Ring+Road+Vadodara&output=embed"
+              width="100%"
+              height="380"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="border-0 block w-full"
+            />
+          </div>
+        </div>
+      </section>
     </>
   );
 }
