@@ -151,6 +151,31 @@ export const bookingsQuery = queryOptions({
   },
 });
 
+export const publishedFeedbacksQuery = queryOptions({
+  queryKey: ["feedbacks", "published"],
+  queryFn: async (): Promise<FeedbackRow[]> => {
+    const { data, error } = await supabase
+      .from("feedbacks" as never)
+      .select("*")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return (data ?? []) as unknown as FeedbackRow[];
+  },
+});
+
+export const allFeedbacksQuery = queryOptions({
+  queryKey: ["feedbacks", "all"],
+  queryFn: async (): Promise<FeedbackRow[]> => {
+    const { data, error } = await supabase
+      .from("feedbacks" as never)
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return (data ?? []) as unknown as FeedbackRow[];
+  },
+});
+
 // Generic upsert/delete helpers for admin CRUD
 export function useUpsert<T extends Record<string, unknown>>(table: string, invalidateKeys: string[][]) {
   const qc = useQueryClient();
