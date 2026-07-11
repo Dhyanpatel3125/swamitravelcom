@@ -30,6 +30,8 @@ function AdminDestinations() {
         { key: "best_time", label: "Best time to visit", placeholder: "September to March" },
         { key: "highlights", label: "Highlights (JSON array)", type: "json", placeholder: '["Highlight one", "Highlight two"]' },
         { key: "gallery", label: "Gallery images (JSON array of filenames)", type: "json", placeholder: '["dest-kerala.jpg"]' },
+        { key: "location", label: "Location (address)", placeholder: "Dwarka, Gujarat" },
+        { key: "map_url", label: "Google Maps link", placeholder: "https://www.google.com/maps/search/?api=1&query=..." },
         { key: "sort_order", label: "Sort order", type: "number" },
       ]}
     />
