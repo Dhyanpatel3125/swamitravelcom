@@ -64,6 +64,8 @@ export type Database = {
           highlights: Json
           id: string
           img: string
+          location: string | null
+          map_url: string | null
           name: string
           price: string
           slug: string
@@ -81,6 +83,8 @@ export type Database = {
           highlights?: Json
           id?: string
           img: string
+          location?: string | null
+          map_url?: string | null
           name: string
           price: string
           slug: string
@@ -98,6 +102,8 @@ export type Database = {
           highlights?: Json
           id?: string
           img?: string
+          location?: string | null
+          map_url?: string | null
           name?: string
           price?: string
           slug?: string

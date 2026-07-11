@@ -65,13 +65,23 @@ function DestinationDetail() {
             {d.name}
           </h1>
           <p className="mt-5 text-lg text-white/90 max-w-2xl leading-relaxed">{d.description}</p>
-          <div className="mt-7 flex flex-wrap gap-4 text-sm text-white/90">
+          <div className="mt-7 flex flex-wrap gap-3 text-sm text-white/90">
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2">
               <Calendar className="w-4 h-4 text-[var(--gold)]" /> Best time: {d.best_time}
             </div>
             <div className="flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2">
               <MapPin className="w-4 h-4 text-[var(--gold)]" /> {d.days} · from {d.price}
             </div>
+            {d.location && (
+              <div className="flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2">
+                <MapPin className="w-4 h-4 text-[var(--gold)]" /> {d.location}
+              </div>
+            )}
+            {d.map_url && (
+              <a href={d.map_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[var(--gold)] text-ink font-semibold rounded-full px-4 py-2 hover:brightness-110 transition">
+                <MapPin className="w-4 h-4" /> Get Directions
+              </a>
+            )}
           </div>
         </div>
       </section>

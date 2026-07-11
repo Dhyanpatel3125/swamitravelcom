@@ -14,6 +14,8 @@ export type DestinationRow = {
   best_time: string;
   highlights: string[];
   gallery: string[];
+  location: string | null;
+  map_url: string | null;
   sort_order: number;
 };
 
