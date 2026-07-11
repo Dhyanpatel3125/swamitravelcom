@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
 import { MapPin, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/site/layout";
-import { FilterBar } from "@/components/site/filter-bar";
 import { destinationsQuery } from "@/lib/content-queries";
 import { resolveImage } from "@/lib/asset-resolver";
 import hero from "@/assets/dest-kerala.jpg";
@@ -26,26 +24,6 @@ export const Route = createFileRoute("/destinations")({
 
 function DestinationsPage() {
   const { data: destinations } = useSuspenseQuery(destinationsQuery);
-  const [query, setQuery] = useState("");
-  const [type, setType] = useState("all");
-
-  const typeOptions = useMemo(() => {
-    const tags = Array.from(new Set(destinations.map((d) => d.tag).filter(Boolean)));
-    return [{ label: "All types", value: "all" }, ...tags.map((t) => ({ label: t, value: t }))];
-  }, [destinations]);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return destinations.filter((d) => {
-      if (type !== "all" && d.tag !== type) return false;
-      if (!q) return true;
-      return (
-        d.name.toLowerCase().includes(q) ||
-        d.description?.toLowerCase().includes(q) ||
-        d.tag?.toLowerCase().includes(q)
-      );
-    });
-  }, [destinations, query, type]);
 
   return (
     <>
@@ -55,23 +33,11 @@ function DestinationsPage() {
         sub="Handpicked destinations, each with its own story, season and soul."
         image={hero}
       />
-      <FilterBar
-        query={query}
-        onQueryChange={setQuery}
-        placeholder="Search by city or destination..."
-        filters={[{ label: "Type", value: type, onChange: setType, options: typeOptions }]}
-        resultCount={filtered.length}
-        onReset={() => { setQuery(""); setType("all"); }}
-      />
       <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          {filtered.length === 0 ? (
-            <div className="text-center py-24 text-muted-foreground">
-              No destinations match your search. Try clearing filters.
-            </div>
-          ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map(d => (
+              {destinations.map(d => (
+
                 <article key={d.slug} className="group rounded-2xl overflow-hidden bg-card border border-border shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1 flex flex-col">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <img src={resolveImage(d.img)} alt={d.name} loading="lazy" width={1024} height={768}
@@ -106,9 +72,9 @@ function DestinationsPage() {
                 </article>
               ))}
             </div>
-          )}
         </div>
       </section>
     </>
   );
 }
+
