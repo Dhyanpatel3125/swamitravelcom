@@ -82,15 +82,25 @@ function DestinationsPage() {
                     <h3 className="font-display text-2xl font-bold flex items-center gap-2">
                       <MapPin className="w-5 h-5 text-primary" /> {d.name}
                     </h3>
+                    {d.location && (
+                      <div className="mt-1 text-xs text-muted-foreground">{d.location}</div>
+                    )}
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{d.description}</p>
-                    <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+                    <div className="mt-5 flex items-center justify-between border-t border-border pt-4 gap-3">
                       <div className="text-sm">
                         <div className="font-semibold text-primary">{d.price}</div>
                         <div className="text-xs text-muted-foreground">{d.days}</div>
                       </div>
-                      <Link to="/destinations/$slug" params={{ slug: d.slug }} className="text-sm font-medium text-primary inline-flex items-center gap-1 hover:underline">
-                        Explore <ArrowRight className="w-4 h-4" />
-                      </Link>
+                      <div className="flex items-center gap-3">
+                        {d.map_url && (
+                          <a href={d.map_url} target="_blank" rel="noopener noreferrer" className="text-xs font-medium text-muted-foreground hover:text-primary inline-flex items-center gap-1">
+                            <MapPin className="w-3.5 h-3.5" /> Directions
+                          </a>
+                        )}
+                        <Link to="/destinations/$slug" params={{ slug: d.slug }} className="text-sm font-medium text-primary inline-flex items-center gap-1 hover:underline">
+                          Explore <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </article>
