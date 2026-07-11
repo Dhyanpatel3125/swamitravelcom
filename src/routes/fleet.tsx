@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
 import { ArrowRight, Users, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero, SectionHead } from "@/components/site/layout";
-import { FilterBar } from "@/components/site/filter-bar";
 import { vehiclesQuery } from "@/lib/content-queries";
 import { resolveImage } from "@/lib/asset-resolver";
 import fleetHero from "@/assets/hero-car.jpg";
@@ -24,50 +22,8 @@ export const Route = createFileRoute("/fleet")({
   component: FleetPage,
 });
 
-function seatsToNumber(s: string): number {
-  const m = s?.match(/\d+/);
-  return m ? Number(m[0]) : 0;
-}
-
 function FleetPage() {
   const { data: vehicles } = useSuspenseQuery(vehiclesQuery);
-  const [query, setQuery] = useState("");
-  const [type, setType] = useState("all");
-  const [capacity, setCapacity] = useState("all");
-
-  const typeOptions = useMemo(() => {
-    const tags = Array.from(new Set(vehicles.map((v) => v.tag).filter(Boolean)));
-    return [{ label: "All types", value: "all" }, ...tags.map((t) => ({ label: t, value: t }))];
-  }, [vehicles]);
-
-  const capacityOptions = [
-    { label: "Any capacity", value: "all" },
-    { label: "Up to 4", value: "s" },
-    { label: "5–7", value: "m" },
-    { label: "8–15", value: "l" },
-    { label: "16+", value: "xl" },
-  ];
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return vehicles.filter((v) => {
-      if (type !== "all" && v.tag !== type) return false;
-      if (capacity !== "all") {
-        const n = seatsToNumber(v.seats);
-        if (capacity === "s" && !(n > 0 && n <= 4)) return false;
-        if (capacity === "m" && !(n >= 5 && n <= 7)) return false;
-        if (capacity === "l" && !(n >= 8 && n <= 15)) return false;
-        if (capacity === "xl" && !(n >= 16)) return false;
-      }
-      if (!q) return true;
-      return (
-        v.name.toLowerCase().includes(q) ||
-        v.description?.toLowerCase().includes(q) ||
-        v.tag?.toLowerCase().includes(q) ||
-        v.features?.some((f) => f.toLowerCase().includes(q))
-      );
-    });
-  }, [vehicles, query, type, capacity]);
 
   return (
     <>
@@ -77,27 +33,12 @@ function FleetPage() {
         sub="Clean, comfortable, and well-maintained vehicles for every kind of journey — from family getaways to large group tours."
         image={fleetHero}
       />
-      <FilterBar
-        query={query}
-        onQueryChange={setQuery}
-        placeholder="Search vehicles by name or feature..."
-        filters={[
-          { label: "Type", value: type, onChange: setType, options: typeOptions },
-          { label: "Capacity", value: capacity, onChange: setCapacity, options: capacityOptions },
-        ]}
-        resultCount={filtered.length}
-        onReset={() => { setQuery(""); setType("all"); setCapacity("all"); }}
-      />
       <section className="py-14 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <SectionHead eyebrow="Choose Your Ride" title="Vehicles that match every trip" />
-          {filtered.length === 0 ? (
-            <div className="text-center py-24 text-muted-foreground">
-              No vehicles match your filters. Try adjusting capacity or type.
-            </div>
-          ) : (
             <div className="mt-14 grid md:grid-cols-3 gap-8">
-              {filtered.map(v => (
+              {vehicles.map(v => (
+
                 <div key={v.slug} className="rounded-2xl bg-card border border-border overflow-hidden shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-warm)] transition-all duration-500 hover:-translate-y-1">
                   <div className="aspect-[4/3] overflow-hidden">
                     <img src={resolveImage(v.img)} alt={v.name} loading="lazy" width={1024} height={768}
@@ -144,9 +85,9 @@ function FleetPage() {
                 </div>
               ))}
             </div>
-          )}
         </div>
       </section>
+
       <section className="py-20 bg-[var(--ink)] text-[var(--cream)] relative overflow-hidden">
         <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-primary/30 blur-3xl" />
         <div className="relative max-w-5xl mx-auto px-5 sm:px-8 text-center">
