@@ -128,6 +128,34 @@ function DestinationDetail() {
         </div>
       </section>
 
+      {d.location && (
+        <section className="pb-20 sm:pb-28">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8">
+            <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Location</div>
+            <h2 className="font-display text-4xl font-bold mt-3">Where is {d.name}?</h2>
+            <p className="mt-3 text-muted-foreground flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-primary" /> {d.location}
+            </p>
+            <div className="mt-7 rounded-2xl overflow-hidden border border-border shadow-[var(--shadow-soft)]">
+              <iframe
+                title={`Map of ${d.name}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(d.location)}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-[320px] sm:h-[420px] border-0"
+              />
+            </div>
+            {d.map_url && (
+              <a href={d.map_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-primary hover:underline">
+                <MapPin className="w-4 h-4" /> Open in Google Maps & get directions
+              </a>
+            )}
+          </div>
+        </section>
+      )}
+
+
+
       <section className="py-20 sm:py-28 bg-[image:var(--gradient-warm)]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Available Packages</div>
