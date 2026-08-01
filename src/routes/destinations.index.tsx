@@ -6,7 +6,7 @@ import { destinationsQuery } from "@/lib/content-queries";
 import { resolveImage } from "@/lib/asset-resolver";
 import hero from "@/assets/dest-kerala.jpg";
 
-export const Route = createFileRoute("/destinations")({
+export const Route = createFileRoute("/destinations/")({
   head: () => ({
     meta: [
       { title: "Destinations — Swami Tour & Travels" },
