@@ -31,7 +31,7 @@ export const Route = createFileRoute("/contact")({
 
 const formSchema = z.object({
   name: z.string().trim().min(2, "Name too short").max(80),
-  email: z.string().trim().email("Enter a valid email").max(255),
+  
   phone: z.string().trim().min(7, "Enter a valid phone").max(20),
   destination: z.string().trim().min(2, "Tell us where you'd like to go").max(80),
   package: z.string().trim().max(80).optional().or(z.literal("")),
@@ -129,7 +129,7 @@ function BookingForm() {
     const travelers = d.travelers ? parseInt(d.travelers, 10) : null;
     const { error } = await supabase.from("bookings" as never).insert({
       name: d.name,
-      email: d.email,
+      email: "not-provided@swamitours.in",
       phone: d.phone,
       destination: d.destination,
       travel_date: d.date || null,
@@ -146,7 +146,7 @@ function BookingForm() {
     const text = [
       "Hi Swami Tour & Travels, I would like to book a trip.",
       `Name: ${d.name}`,
-      `Email: ${d.email}`,
+      
       `Phone: ${d.phone}`,
       d.package ? `Package: ${d.package}` : null,
       `Destination: ${d.destination}`,
@@ -163,7 +163,7 @@ function BookingForm() {
   return (
     <form onSubmit={onSubmit} className="lg:col-span-3 bg-card border border-border rounded-2xl p-7 grid sm:grid-cols-2 gap-5 shadow-[var(--shadow-soft)]">
       <Field label="Full Name" name="name" placeholder="Your name" />
-      <Field label="Email" name="email" type="email" placeholder="you@email.com" />
+      
       <Field label="Phone" name="phone" placeholder="+91 81402 10704" />
       <Field label="Destination" name="destination" placeholder="e.g. Kerala" />
       <PackageSelect />
