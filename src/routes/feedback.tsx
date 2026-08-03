@@ -161,7 +161,7 @@ function FeedbackForm({ packages }: { packages: string[] }) {
         <Field name="name" label="Your name" required />
         <Field name="phone" label="Phone (optional)" />
       </div>
-      <Field name="email" label="Email (optional)" type="email" />
+      
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="tour">Tour taken (optional)</Label>
