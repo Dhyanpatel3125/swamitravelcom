@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, Star, Shield, HeartHandshake, Plane, Users, MapPin, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHead } from "@/components/site/layout";
-import { destinationsQuery, testimonialsQuery, vehiclesQuery } from "@/lib/content-queries";
+import { destinationsQuery, testimonialsQuery, vehiclesQuery, publishedFeedbacksQuery } from "@/lib/content-queries";
 import { resolveImage } from "@/lib/asset-resolver";
 import hero from "@/assets/hero-car.jpg";
 
@@ -22,6 +22,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(destinationsQuery),
       context.queryClient.ensureQueryData(testimonialsQuery),
       context.queryClient.ensureQueryData(vehiclesQuery),
+      context.queryClient.ensureQueryData(publishedFeedbacksQuery),
     ]),
   errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
   notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
@@ -37,6 +38,7 @@ function Home() {
       <Why />
       <FleetPreview />
       <Reviews />
+      <CustomerFeedback />
       <CTA />
     </>
   );
@@ -235,6 +237,49 @@ function Reviews() {
     </section>
   );
 }
+
+function CustomerFeedback() {
+  const { data: feedbacks } = useSuspenseQuery(publishedFeedbacksQuery);
+  return (
+    <section className="py-24 sm:py-32 bg-secondary/40 border-y border-border">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <SectionHead eyebrow="Customer Feedback" title="Straight from our guests" />
+        {feedbacks.length === 0 ? (
+          <div className="mt-12 rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground">
+            No customer feedback yet — be the first to share your journey.
+          </div>
+        ) : (
+          <div className="mt-12 grid md:grid-cols-3 gap-6">
+            {feedbacks.slice(0, 6).map((f) => (
+              <figure key={f.id} className="rounded-2xl bg-card border border-border p-7 shadow-[var(--shadow-soft)]">
+                <div className="flex text-[var(--gold)]">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className={`w-4 h-4 ${i < f.rating ? "fill-current" : "opacity-25"}`} />
+                  ))}
+                </div>
+                <blockquote className="mt-4 text-sm leading-relaxed text-foreground/80 whitespace-pre-line">{f.message}</blockquote>
+                <figcaption className="mt-5 pt-5 border-t border-border">
+                  <div className="font-semibold">{f.name}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5 flex flex-wrap items-center gap-2">
+                    {f.tour && <span>{f.tour}</span>}
+                    {f.tour && f.location && <span>·</span>}
+                    {f.location && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" /> {f.location}</span>}
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        <div className="mt-10 flex flex-wrap gap-3 justify-center">
+          <Button asChild className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Link to="/feedback">Share your feedback <ArrowRight className="w-4 h-4 ml-1" /></Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 function CTA() {
   return (

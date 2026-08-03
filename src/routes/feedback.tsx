@@ -34,7 +34,6 @@ export const Route = createFileRoute("/feedback")({
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
-  email: z.string().trim().email("Enter a valid email").max(200).optional().or(z.literal("")),
   phone: z.string().trim().max(20).optional().or(z.literal("")),
   tour: z.string().trim().max(120).optional().or(z.literal("")),
   location: z.string().trim().max(120).optional().or(z.literal("")),
@@ -140,7 +139,6 @@ function FeedbackForm({ packages }: { packages: string[] }) {
     setSubmitting(true);
     const { error } = await supabase.from("feedbacks" as never).insert({
       name: parsed.data.name,
-      email: parsed.data.email || null,
       phone: parsed.data.phone || null,
       tour: parsed.data.tour || null,
       location: parsed.data.location || null,
@@ -163,7 +161,7 @@ function FeedbackForm({ packages }: { packages: string[] }) {
         <Field name="name" label="Your name" required />
         <Field name="phone" label="Phone (optional)" />
       </div>
-      <Field name="email" label="Email (optional)" type="email" />
+      
       <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="tour">Tour taken (optional)</Label>
