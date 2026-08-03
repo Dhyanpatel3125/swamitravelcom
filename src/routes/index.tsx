@@ -22,6 +22,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(destinationsQuery),
       context.queryClient.ensureQueryData(testimonialsQuery),
       context.queryClient.ensureQueryData(vehiclesQuery),
+      context.queryClient.ensureQueryData(publishedFeedbacksQuery),
     ]),
   errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
   notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
