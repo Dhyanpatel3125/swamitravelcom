@@ -61,6 +61,19 @@ function BookingsPage() {
                 {b.travel_date && <div className="flex items-center gap-2"><Calendar className="w-4 h-4 text-primary" /> {b.travel_date}</div>}
                 {b.travelers && <div className="flex items-center gap-2"><Users className="w-4 h-4 text-primary" /> {b.travelers} traveller(s)</div>}
               </div>
+              {b.itinerary?.length > 0 && (
+                <div className="mt-3 border-t border-border pt-3">
+                  <div className="text-xs uppercase tracking-wider text-muted-foreground">Itinerary</div>
+                  <div className="mt-1.5 flex items-center gap-2 flex-wrap text-sm">
+                    {b.itinerary.map((s, i) => (
+                      <span key={`${s}-${i}`} className="flex items-center gap-2">
+                        {i > 0 && <span className="text-muted-foreground">→</span>}
+                        <span className="rounded-full bg-secondary px-3 py-1">{s}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
               {b.message && <p className="mt-3 text-sm text-muted-foreground whitespace-pre-wrap border-t border-border pt-3">{b.message}</p>}
               <div className="mt-4 flex justify-end">
                 <Button variant="ghost" size="sm" onClick={() => remove(b.id)} className="text-destructive hover:text-destructive">

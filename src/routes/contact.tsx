@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car } from "lucide-react";
+import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car, Route as RouteIcon, Plus, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -117,6 +117,13 @@ function InfoCard({ icon: Icon, title, lines }: { icon: typeof Phone; title: str
 
 function BookingForm() {
   const [submitting, setSubmitting] = useState(false);
+  const [stops, setStops] = useState<string[]>(["", ""]);
+
+  const stopLabel = (i: number) => (i === 0 ? "Pickup location" : i === stops.length - 1 ? "Drop location" : `Stop ${i}`);
+  const updateStop = (i: number, v: string) => setStops((s) => s.map((x, j) => (j === i ? v : x)));
+  const addStop = () => setStops((s) => (s.length >= 8 ? s : [...s.slice(0, -1), "", s[s.length - 1]]));
+  const removeStop = (i: number) => setStops((s) => (s.length <= 2 ? s : s.filter((_, j) => j !== i)));
+
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -133,6 +140,7 @@ function BookingForm() {
     setSubmitting(true);
 
     const travelers = d.travelers ? parseInt(d.travelers, 10) : null;
+    const itinerary = stops.map((s) => s.trim().slice(0, 120)).filter(Boolean);
     const { error } = await supabase.from("bookings" as never).insert({
       name: d.name,
       email: "not-provided@swamitours.in",
@@ -140,6 +148,7 @@ function BookingForm() {
       destination: d.destination,
       travel_date: d.date || null,
       travelers: Number.isFinite(travelers) ? travelers : null,
+      itinerary,
       message: [
         d.package ? `Package: ${d.package}` : null,
         d.vehicle ? `Vehicle: ${d.vehicle}` : null,
@@ -163,6 +172,7 @@ function BookingForm() {
       d.vehicle ? `Vehicle: ${d.vehicle}` : null,
       d.trip_type ? `Trip type: ${d.trip_type}` : null,
       `Destination: ${d.destination}`,
+      itinerary.length ? `Itinerary: ${itinerary.join(" → ")}` : null,
       d.travelers ? `Travelers: ${d.travelers}` : null,
       d.date ? `Preferred Date: ${d.date}` : null,
       d.message ? `Message: ${d.message}` : null,
@@ -170,6 +180,7 @@ function BookingForm() {
 
     window.open(`https://wa.me/918140210704?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     form.reset();
+    setStops(["", ""]);
     toast.success(`Inquiry saved, ${d.name}! Opening WhatsApp…`);
   }
 
@@ -205,6 +216,48 @@ function BookingForm() {
           Pick a vehicle and trip type and we'll share the exact per-day / per-km fare on WhatsApp.
         </p>
       </div>
+
+      <div className="sm:col-span-2 rounded-xl border border-border bg-secondary/30 p-5">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <RouteIcon className="w-4 h-4 text-primary" />
+            <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Itinerary</div>
+          </div>
+          <button type="button" onClick={addStop} disabled={stops.length >= 8}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline disabled:opacity-50 disabled:no-underline">
+            <Plus className="w-4 h-4" /> Add stop
+          </button>
+        </div>
+        <div className="mt-4 space-y-3">
+          {stops.map((stop, i) => (
+            <div key={i} className="flex items-end gap-2">
+              <div className="flex-1 flex flex-col gap-2">
+                <Label htmlFor={`stop-${i}`} className="text-xs uppercase tracking-wider text-muted-foreground">{stopLabel(i)}</Label>
+                <div className="relative">
+                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id={`stop-${i}`}
+                    value={stop}
+                    onChange={(e) => updateStop(i, e.target.value)}
+                    maxLength={120}
+                    className="pl-9"
+                    placeholder={i === 0 ? "e.g. Vadodara Railway Station" : i === stops.length - 1 ? "e.g. Dwarka Temple" : "e.g. Somnath"}
+                  />
+                </div>
+              </div>
+              <Button type="button" variant="ghost" size="icon" onClick={() => removeStop(i)} disabled={stops.length <= 2}
+                aria-label={`Remove ${stopLabel(i)}`} className="text-muted-foreground hover:text-destructive shrink-0">
+                <X className="w-4 h-4" />
+              </Button>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Add every pickup, sightseeing stop and drop point in travel order — we'll quote the full route.
+        </p>
+      </div>
+
+
 
       <div className="sm:col-span-2 flex flex-col gap-2">
         <Label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground">Your Message</Label>

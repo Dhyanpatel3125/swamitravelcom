@@ -76,6 +76,7 @@ export type BookingRow = {
   travel_date: string | null;
   travelers: number | null;
   message: string | null;
+  itinerary: string[];
   status: string;
   created_at: string;
 };
