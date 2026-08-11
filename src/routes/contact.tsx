@@ -246,6 +246,47 @@ function PackageSelect() {
   );
 }
 
+function VehicleSelect() {
+  const { data: vehicles } = useSuspenseQuery(vehiclesQuery);
+  return (
+    <SelectField
+      label="Vehicle"
+      name="vehicle"
+      placeholder="Select a vehicle (optional)"
+      options={vehicles.map((v) =>
+        [v.name, v.seats, v.price_per_day ? `${v.price_per_day}/day` : null].filter(Boolean).join(" — "),
+      )}
+    />
+  );
+}
+
+function SelectField({ label, name, options, placeholder }: { label: string; name: string; options: string[]; placeholder: string }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={name} className="text-xs uppercase tracking-wider text-muted-foreground">{label}</Label>
+      <div className="relative">
+        <select
+          id={name}
+          name={name}
+          className="w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 appearance-none"
+        >
+          <option value="">{placeholder}</option>
+          {options.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+
 function Field({ label, name, type = "text", placeholder }: { label: string; name: string; type?: string; placeholder?: string }) {
   return (
     <div className="flex flex-col gap-2">
