@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { PageHero } from "@/components/site/layout";
-import { packagesQuery } from "@/lib/content-queries";
+import { packagesQuery, vehiclesQuery } from "@/lib/content-queries";
 import { supabase } from "@/integrations/supabase/client";
 import hero from "@/assets/dest-varanasi.jpg";
 import { toast } from "sonner";
@@ -23,7 +23,11 @@ export const Route = createFileRoute("/contact")({
       { property: "og:image", content: hero },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(packagesQuery),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(packagesQuery),
+      context.queryClient.ensureQueryData(vehiclesQuery),
+    ]),
   errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
   notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
   component: ContactPage,
@@ -35,6 +39,8 @@ const formSchema = z.object({
   phone: z.string().trim().min(7, "Enter a valid phone").max(20),
   destination: z.string().trim().min(2, "Tell us where you'd like to go").max(80),
   package: z.string().trim().max(80).optional().or(z.literal("")),
+  vehicle: z.string().trim().max(120).optional().or(z.literal("")),
+  trip_type: z.string().trim().max(40).optional().or(z.literal("")),
   travelers: z.string().trim().max(10),
   date: z.string().trim().max(20),
   message: z.string().trim().max(800).optional().or(z.literal("")),
