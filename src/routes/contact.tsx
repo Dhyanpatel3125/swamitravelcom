@@ -188,6 +188,24 @@ function BookingForm() {
           <Input id="date" name="date" type="date" className="pl-9" />
         </div>
       </div>
+
+      <div className="sm:col-span-2 rounded-xl border border-border bg-secondary/30 p-5 grid sm:grid-cols-2 gap-5">
+        <div className="sm:col-span-2 flex items-center gap-2">
+          <Car className="w-4 h-4 text-primary" />
+          <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Car inquiry</div>
+        </div>
+        <VehicleSelect />
+        <SelectField
+          label="Trip Type"
+          name="trip_type"
+          options={["One way", "Round trip", "Local (8hr / 80km)", "Outstation multi-day", "Airport transfer"]}
+          placeholder="Select trip type (optional)"
+        />
+        <p className="sm:col-span-2 text-xs text-muted-foreground">
+          Pick a vehicle and trip type and we'll share the exact per-day / per-km fare on WhatsApp.
+        </p>
+      </div>
+
       <div className="sm:col-span-2 flex flex-col gap-2">
         <Label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground">Your Message</Label>
         <Textarea id="message" name="message" rows={4} placeholder="Tell us about your trip…" maxLength={800} />
