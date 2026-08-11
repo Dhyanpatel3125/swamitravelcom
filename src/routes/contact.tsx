@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2 } from "lucide-react";
+import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
