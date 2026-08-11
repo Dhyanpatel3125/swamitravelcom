@@ -117,6 +117,13 @@ function InfoCard({ icon: Icon, title, lines }: { icon: typeof Phone; title: str
 
 function BookingForm() {
   const [submitting, setSubmitting] = useState(false);
+  const [stops, setStops] = useState<string[]>(["", ""]);
+
+  const stopLabel = (i: number) => (i === 0 ? "Pickup location" : i === stops.length - 1 ? "Drop location" : `Stop ${i}`);
+  const updateStop = (i: number, v: string) => setStops((s) => s.map((x, j) => (j === i ? v : x)));
+  const addStop = () => setStops((s) => (s.length >= 8 ? s : [...s.slice(0, -1), "", s[s.length - 1]]));
+  const removeStop = (i: number) => setStops((s) => (s.length <= 2 ? s : s.filter((_, j) => j !== i)));
+
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
