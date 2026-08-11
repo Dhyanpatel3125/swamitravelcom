@@ -140,7 +140,12 @@ function BookingForm() {
       destination: d.destination,
       travel_date: d.date || null,
       travelers: Number.isFinite(travelers) ? travelers : null,
-      message: [d.package ? `Package: ${d.package}` : null, d.message].filter(Boolean).join("\n\n") || null,
+      message: [
+        d.package ? `Package: ${d.package}` : null,
+        d.vehicle ? `Vehicle: ${d.vehicle}` : null,
+        d.trip_type ? `Trip type: ${d.trip_type}` : null,
+        d.message,
+      ].filter(Boolean).join("\n\n") || null,
     } as never);
     setSubmitting(false);
 
@@ -155,6 +160,8 @@ function BookingForm() {
       
       `Phone: ${d.phone}`,
       d.package ? `Package: ${d.package}` : null,
+      d.vehicle ? `Vehicle: ${d.vehicle}` : null,
+      d.trip_type ? `Trip type: ${d.trip_type}` : null,
       `Destination: ${d.destination}`,
       d.travelers ? `Travelers: ${d.travelers}` : null,
       d.date ? `Preferred Date: ${d.date}` : null,
