@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car } from "lucide-react";
+import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car, Route, Plus, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -216,6 +216,48 @@ function BookingForm() {
           Pick a vehicle and trip type and we'll share the exact per-day / per-km fare on WhatsApp.
         </p>
       </div>
+
+      <div className="sm:col-span-2 rounded-xl border border-border bg-secondary/30 p-5">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <Route className="w-4 h-4 text-primary" />
+            <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Itinerary</div>
+          </div>
+          <button type="button" onClick={addStop} disabled={stops.length >= 8}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline disabled:opacity-50 disabled:no-underline">
+            <Plus className="w-4 h-4" /> Add stop
+          </button>
+        </div>
+        <div className="mt-4 space-y-3">
+          {stops.map((stop, i) => (
+            <div key={i} className="flex items-end gap-2">
+              <div className="flex-1 flex flex-col gap-2">
+                <Label htmlFor={`stop-${i}`} className="text-xs uppercase tracking-wider text-muted-foreground">{stopLabel(i)}</Label>
+                <div className="relative">
+                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    id={`stop-${i}`}
+                    value={stop}
+                    onChange={(e) => updateStop(i, e.target.value)}
+                    maxLength={120}
+                    className="pl-9"
+                    placeholder={i === 0 ? "e.g. Vadodara Railway Station" : i === stops.length - 1 ? "e.g. Dwarka Temple" : "e.g. Somnath"}
+                  />
+                </div>
+              </div>
+              <Button type="button" variant="ghost" size="icon" onClick={() => removeStop(i)} disabled={stops.length <= 2}
+                aria-label={`Remove ${stopLabel(i)}`} className="text-muted-foreground hover:text-destructive shrink-0">
+                <X className="w-4 h-4" />
+              </Button>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Add every pickup, sightseeing stop and drop point in travel order — we'll quote the full route.
+        </p>
+      </div>
+
+
 
       <div className="sm:col-span-2 flex flex-col gap-2">
         <Label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground">Your Message</Label>
