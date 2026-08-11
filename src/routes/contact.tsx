@@ -140,6 +140,7 @@ function BookingForm() {
     setSubmitting(true);
 
     const travelers = d.travelers ? parseInt(d.travelers, 10) : null;
+    const itinerary = stops.map((s) => s.trim().slice(0, 120)).filter(Boolean);
     const { error } = await supabase.from("bookings" as never).insert({
       name: d.name,
       email: "not-provided@swamitours.in",
@@ -147,6 +148,7 @@ function BookingForm() {
       destination: d.destination,
       travel_date: d.date || null,
       travelers: Number.isFinite(travelers) ? travelers : null,
+      itinerary,
       message: [
         d.package ? `Package: ${d.package}` : null,
         d.vehicle ? `Vehicle: ${d.vehicle}` : null,
@@ -170,6 +172,7 @@ function BookingForm() {
       d.vehicle ? `Vehicle: ${d.vehicle}` : null,
       d.trip_type ? `Trip type: ${d.trip_type}` : null,
       `Destination: ${d.destination}`,
+      itinerary.length ? `Itinerary: ${itinerary.join(" → ")}` : null,
       d.travelers ? `Travelers: ${d.travelers}` : null,
       d.date ? `Preferred Date: ${d.date}` : null,
       d.message ? `Message: ${d.message}` : null,
@@ -177,6 +180,7 @@ function BookingForm() {
 
     window.open(`https://wa.me/918140210704?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     form.reset();
+    setStops(["", ""]);
     toast.success(`Inquiry saved, ${d.name}! Opening WhatsApp…`);
   }
 
