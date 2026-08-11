@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car, Route, Plus, X } from "lucide-react";
+import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car, Route as RouteIcon, Plus, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -220,7 +220,7 @@ function BookingForm() {
       <div className="sm:col-span-2 rounded-xl border border-border bg-secondary/30 p-5">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <Route className="w-4 h-4 text-primary" />
+            <RouteIcon className="w-4 h-4 text-primary" />
             <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Itinerary</div>
           </div>
           <button type="button" onClick={addStop} disabled={stops.length >= 8}
