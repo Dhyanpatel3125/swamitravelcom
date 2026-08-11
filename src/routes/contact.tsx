@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2 } from "lucide-react";
+import { Calendar, MapPin, Mail, Phone, Clock, MessageCircle, Loader2, Car } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { PageHero } from "@/components/site/layout";
-import { packagesQuery } from "@/lib/content-queries";
+import { packagesQuery, vehiclesQuery } from "@/lib/content-queries";
 import { supabase } from "@/integrations/supabase/client";
 import hero from "@/assets/dest-varanasi.jpg";
 import { toast } from "sonner";
@@ -23,7 +23,11 @@ export const Route = createFileRoute("/contact")({
       { property: "og:image", content: hero },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(packagesQuery),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(packagesQuery),
+      context.queryClient.ensureQueryData(vehiclesQuery),
+    ]),
   errorComponent: ({ error }) => <div className="pt-32 text-center">{error.message}</div>,
   notFoundComponent: () => <div className="pt-32 text-center">Not found</div>,
   component: ContactPage,
@@ -35,6 +39,8 @@ const formSchema = z.object({
   phone: z.string().trim().min(7, "Enter a valid phone").max(20),
   destination: z.string().trim().min(2, "Tell us where you'd like to go").max(80),
   package: z.string().trim().max(80).optional().or(z.literal("")),
+  vehicle: z.string().trim().max(120).optional().or(z.literal("")),
+  trip_type: z.string().trim().max(40).optional().or(z.literal("")),
   travelers: z.string().trim().max(10),
   date: z.string().trim().max(20),
   message: z.string().trim().max(800).optional().or(z.literal("")),
@@ -134,7 +140,12 @@ function BookingForm() {
       destination: d.destination,
       travel_date: d.date || null,
       travelers: Number.isFinite(travelers) ? travelers : null,
-      message: [d.package ? `Package: ${d.package}` : null, d.message].filter(Boolean).join("\n\n") || null,
+      message: [
+        d.package ? `Package: ${d.package}` : null,
+        d.vehicle ? `Vehicle: ${d.vehicle}` : null,
+        d.trip_type ? `Trip type: ${d.trip_type}` : null,
+        d.message,
+      ].filter(Boolean).join("\n\n") || null,
     } as never);
     setSubmitting(false);
 
@@ -149,6 +160,8 @@ function BookingForm() {
       
       `Phone: ${d.phone}`,
       d.package ? `Package: ${d.package}` : null,
+      d.vehicle ? `Vehicle: ${d.vehicle}` : null,
+      d.trip_type ? `Trip type: ${d.trip_type}` : null,
       `Destination: ${d.destination}`,
       d.travelers ? `Travelers: ${d.travelers}` : null,
       d.date ? `Preferred Date: ${d.date}` : null,
@@ -175,6 +188,24 @@ function BookingForm() {
           <Input id="date" name="date" type="date" className="pl-9" />
         </div>
       </div>
+
+      <div className="sm:col-span-2 rounded-xl border border-border bg-secondary/30 p-5 grid sm:grid-cols-2 gap-5">
+        <div className="sm:col-span-2 flex items-center gap-2">
+          <Car className="w-4 h-4 text-primary" />
+          <div className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Car inquiry</div>
+        </div>
+        <VehicleSelect />
+        <SelectField
+          label="Trip Type"
+          name="trip_type"
+          options={["One way", "Round trip", "Local (8hr / 80km)", "Outstation multi-day", "Airport transfer"]}
+          placeholder="Select trip type (optional)"
+        />
+        <p className="sm:col-span-2 text-xs text-muted-foreground">
+          Pick a vehicle and trip type and we'll share the exact per-day / per-km fare on WhatsApp.
+        </p>
+      </div>
+
       <div className="sm:col-span-2 flex flex-col gap-2">
         <Label htmlFor="message" className="text-xs uppercase tracking-wider text-muted-foreground">Your Message</Label>
         <Textarea id="message" name="message" rows={4} placeholder="Tell us about your trip…" maxLength={800} />
@@ -214,6 +245,47 @@ function PackageSelect() {
     </div>
   );
 }
+
+function VehicleSelect() {
+  const { data: vehicles } = useSuspenseQuery(vehiclesQuery);
+  return (
+    <SelectField
+      label="Vehicle"
+      name="vehicle"
+      placeholder="Select a vehicle (optional)"
+      options={vehicles.map((v) =>
+        [v.name, v.seats, v.price_per_day ? `${v.price_per_day}/day` : null].filter(Boolean).join(" — "),
+      )}
+    />
+  );
+}
+
+function SelectField({ label, name, options, placeholder }: { label: string; name: string; options: string[]; placeholder: string }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={name} className="text-xs uppercase tracking-wider text-muted-foreground">{label}</Label>
+      <div className="relative">
+        <select
+          id={name}
+          name={name}
+          className="w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 appearance-none"
+        >
+          <option value="">{placeholder}</option>
+          {options.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
 
 function Field({ label, name, type = "text", placeholder }: { label: string; name: string; type?: string; placeholder?: string }) {
   return (
