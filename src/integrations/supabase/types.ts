@@ -20,6 +20,7 @@ export type Database = {
           destination: string | null
           email: string
           id: string
+          itinerary: Json
           message: string | null
           name: string
           phone: string | null
@@ -32,6 +33,7 @@ export type Database = {
           destination?: string | null
           email: string
           id?: string
+          itinerary?: Json
           message?: string | null
           name: string
           phone?: string | null
@@ -44,6 +46,7 @@ export type Database = {
           destination?: string | null
           email?: string
           id?: string
+          itinerary?: Json
           message?: string | null
           name?: string
           phone?: string | null
