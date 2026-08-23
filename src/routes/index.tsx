@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Swami Tour & Travels — Discover Incredible India" },
-      { name: "description", content: "Hand-crafted tours across India — heritage, beaches, Himalayas and spiritual journeys. Trusted by 12,000+ travellers since 2008." },
+      { name: "description", content: "Hand-crafted tours across India — heritage, beaches, Himalayas and spiritual journeys. Trusted by 15,000+ travellers since 2008." },
       { property: "og:title", content: "Swami Tour & Travels — Discover Incredible India" },
       { property: "og:description", content: "Hand-crafted tours across India — heritage, beaches, Himalayas and spiritual journeys." },
       { property: "og:image", content: hero },
@@ -54,7 +54,7 @@ function Hero() {
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8 py-20 w-full">
         <div className="max-w-2xl text-[var(--cream)]">
           <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-1.5">
-            <Star className="w-3.5 h-3.5 fill-current" /> Trusted by 12,000+ travellers
+            <Star className="w-3.5 h-3.5 fill-current" /> Trusted by 15,000+ travellers
           </span>
           <h1 className="font-display text-5xl sm:text-7xl font-bold mt-6 leading-[1.05] text-balance">
             Journeys that <em className="text-[var(--gold)] not-italic">awaken</em> the soul.
@@ -84,7 +84,7 @@ function Hero() {
 function Stats() {
   const items = [
     { k: "16+", v: "Years of Experience" },
-    { k: "12K+", v: "Happy Travellers" },
+    { k: "15K+", v: "Happy Travellers" },
     { k: "120+", v: "Destinations" },
     { k: "4.9★", v: "Google Rating" },
   ];
